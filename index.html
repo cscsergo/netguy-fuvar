@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NetguY Fuvar</title>
 <meta name="description" content="Útiköltség- és fuvardíj-kalkulátor közúti távolsággal.">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#111113">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="NetguY Fuvar">
@@ -21,7 +20,9 @@
 <body>
 <div class="app">
   <header class="top">
-    <img class="logo" src="icons/icon-192.png" alt="">
+    <svg class="logo" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+      <path fill-rule="evenodd" d="M8 5h16q2 0 3 3l2 6q2 1 2 4v8q0 2-2 2h-2q-2 0-2-2v-2H7v2q0 2-2 2H3q-2 0-2-2v-8q0-3 2-4l2-6q1-3 3-3Zm1 3-2 6h18l-2-6Zm-4 9v3h6v-2zm22 0-6 1v2h6z"/>
+    </svg>
     <div>
       <h1>NetguY Fuvar</h1>
       <p class="sub">Útiköltség és fuvardíj</p>
@@ -29,6 +30,29 @@
   </header>
 
   <main class="grid">
+    <section class="cost-dial dial" aria-live="polite">
+        <div class="stat stat-main">
+          <span class="stat-label">Benzinköltség</span>
+          <span class="stat-value" id="outCost">–</span>
+        </div>
+    </section>
+
+    <div class="fare-results" aria-live="polite">
+      <div class="fare-row big">
+        <span>A kliens fizet<small id="fareCalc"></small></span>
+        <strong id="outFare">–</strong>
+      </div>
+      <div class="fare-row">
+        <span>Saját benzinköltség<small id="fareFuelCalc"></small></span>
+        <strong id="outFareFuel" class="neg">–</strong>
+      </div>
+      <div class="fare-row total dial">
+        <span>Benzin után marad</span>
+        <strong id="outRemain">–</strong>
+      </div>
+      <p class="hint">Ez nem tiszta nyereség: az autó kopása és egyéb költségek nincsenek levonva.</p>
+    </div>
+
     <!-- ÚTVONAL -->
     <section class="card area-route" aria-label="Útvonal">
       <div class="route-fields">
@@ -61,6 +85,9 @@
       <div id="routeStatus" class="route-status" hidden></div>
       <div id="routeList" class="route-list"></div>
 
+    </section>
+
+    <section class="card area-details" aria-label="Odaút adatai">
       <div class="manual">
         <div class="manual-head">
           <span>Odaút adatai</span>
@@ -115,10 +142,6 @@
           <span class="stat-label">Benzin</span>
           <span class="stat-value" id="outLiters">–</span>
         </div>
-        <div class="stat stat-main">
-          <span class="stat-label">Benzinköltség</span>
-          <span class="stat-value" id="outCost">–</span>
-        </div>
       </div>
       <p class="hero-note" id="heroNote">Add meg az útvonalat vagy a kilométert.</p>
     </section>
@@ -163,21 +186,7 @@
           <span>Fix összeg <span class="muted">(opcionális)</span></span>
           <span class="input-unit"><input id="fixInput" type="text" inputmode="decimal" placeholder="0" autocomplete="off"><em>lej</em></span>
         </label>
-        <div class="fare-results">
-          <div class="fare-row big">
-            <span>A kliens fizet<small id="fareCalc"></small></span>
-            <strong id="outFare">–</strong>
-          </div>
-          <div class="fare-row">
-            <span>Saját benzinköltség<small id="fareFuelCalc"></small></span>
-            <strong id="outFareFuel" class="neg">–</strong>
-          </div>
-          <div class="fare-row total">
-            <span>Benzin után marad</span>
-            <strong id="outRemain">–</strong>
-          </div>
-          <p class="hint">Ez nem tiszta nyereség: az autó kopása és egyéb költségek nincsenek levonva.</p>
-        </div>
+
       </div>
     </section>
   </main>
